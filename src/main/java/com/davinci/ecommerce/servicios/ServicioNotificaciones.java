@@ -25,7 +25,13 @@ public class ServicioNotificaciones {
     public void notificar(String numeroOrden) throws ECommerceException {
         Orden orden = ordenDAO.buscarPorNumero(numeroOrden);
         if (orden == null) throw new OrdenNoEncontradaException("No existe la orden " + numeroOrden);
-        orden.notificar();
+        CambioEstado cambio = orden.getHistorial().isEmpty()
+                ? new CambioEstado("-", orden.getEstado().name(),
+                        java.time.LocalDateTime.now().toString(), "Orden creada")
+                : orden.getHistorial().get(orden.getHistorial().size() - 1);
+        for (NotificacionObserver observador : observadores.values()) {
+            observador.actualizar(cambio);
+        }
     }
 
     public List<Notificacion> enviadas(String email) {
