@@ -81,3 +81,6 @@ desktop.ini
 # ---------- Archivos y carpetas existentes al crear el repositorio ----------
 /EXAMEN FINAL – PROGRAMACIÓN AVANZADA_2026-02.pdf
 /documentacion_uml/
+
+# ---------- Documentación local ----------
+.documentacion/
