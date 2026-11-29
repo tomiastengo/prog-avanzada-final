@@ -4,7 +4,7 @@ import com.davinci.ecommerce.dominio.enums.*;
 import com.davinci.ecommerce.dominio.interfaces.*;
 import java.util.*;
 
-public class Pago {
+public class Pago implements Mostrable {
     private String id;
     private double monto;
     private String fecha;
@@ -49,5 +49,15 @@ private transient ProcesadorPago procesador;
         return ok;
     }
 
-    public void reembolsar() { estado = EstadoPago.REEMBOLSADO; }
+    public boolean reembolsar() {
+        if (estado != EstadoPago.APROBADO) return false;
+        estado = EstadoPago.REEMBOLSADO;
+        return true;
+    }
+
+    @Override
+    public String mostrarInformacion() {
+        return id + " | " + metodo + " | $" + String.format("%.2f", monto)
+                + " | " + estado + " | TX: " + transaccionId;
+    }
 }

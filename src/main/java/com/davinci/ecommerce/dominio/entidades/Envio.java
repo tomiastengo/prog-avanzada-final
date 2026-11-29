@@ -71,6 +71,8 @@ private transient EstrategiaEnvio estrategia;
         this.estado = nuevo;
     }
 
+    public EstadoEnvio consultarEstado() { return estado; }
+
     @Override
     public String mostrarInformacion() {
         return codigoSeguimiento + " | " + tipo + " | " + estado + " | $" + String.format("%.2f", costo);
