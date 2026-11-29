@@ -84,3 +84,6 @@ desktop.ini
 
 # ---------- Documentación local ----------
 .documentacion/
+
+# ---------- Persistencia generada en tiempo de ejecución ----------
+/data/
