@@ -24,4 +24,6 @@ public class Reporte implements Mostrable {
 
 @Override
     public String mostrarInformacion() { return titulo + "\n" + contenido; }
+
+    public String generar() { return mostrarInformacion(); }
 }

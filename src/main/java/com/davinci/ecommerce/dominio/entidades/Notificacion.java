@@ -25,4 +25,8 @@ public class Notificacion {
     public void setFecha(String fecha) { this.fecha = fecha; }
     public boolean getLeida() { return leida; }
     public void setLeida(boolean leida) { this.leida = leida; }
+
+    public void marcarLeida() { this.leida = true; }
+
+    public String getContenido() { return mensaje; }
 }
