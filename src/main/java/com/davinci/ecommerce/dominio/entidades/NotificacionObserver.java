@@ -24,5 +24,10 @@ private final transient List<Notificacion> enviadas = new ArrayList<>();
         System.out.println("[NOTIFICACIÓN para " + email + "] " + n.getMensaje());
     }
 
+    public void enviar(Notificacion notificacion) {
+        enviadas.add(notificacion);
+        System.out.println("[NOTIFICACIÓN para " + email + "] " + notificacion.getMensaje());
+    }
+
     public List<Notificacion> getEnviadas() { return enviadas; }
 }

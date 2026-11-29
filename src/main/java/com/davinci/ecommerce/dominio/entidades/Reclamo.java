@@ -40,6 +40,7 @@ public Reclamo() { this.estado = EstadoReclamo.ABIERTO; }
         this.fecha = java.time.LocalDate.now().toString();
     }
 
+    public void abrir() { estado = EstadoReclamo.ABIERTO; }
     public void enRevision() { estado = EstadoReclamo.EN_REVISION; }
     public void resolver() { estado = EstadoReclamo.RESUELTO; }
     public void rechazar() { estado = EstadoReclamo.RECHAZADO; }

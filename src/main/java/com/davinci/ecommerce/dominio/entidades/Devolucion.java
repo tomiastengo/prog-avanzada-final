@@ -36,6 +36,7 @@ public Devolucion() { this.estado = EstadoDevolucion.SOLICITADA; }
         this.fecha = java.time.LocalDate.now().toString();
     }
 
+    public void solicitar() { estado = EstadoDevolucion.SOLICITADA; }
     public void aprobar() { estado = EstadoDevolucion.APROBADA; }
     public void rechazar() { estado = EstadoDevolucion.RECHAZADA; }
     public void completar() { estado = EstadoDevolucion.COMPLETADA; }
