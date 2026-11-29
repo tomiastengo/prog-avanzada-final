@@ -16,6 +16,7 @@ public class ItemOrden {
         this.cantidad = cantidad;
         this.precioUnitario = precioUnitario;
         this.subtotal = subtotal;
+        if (this.subtotal == 0) calcularSubtotal();
     }
     public Producto getProducto() { return producto; }
     public void setProducto(Producto producto) { this.producto = producto; }
@@ -26,5 +27,8 @@ public class ItemOrden {
     public double getSubtotal() { return subtotal; }
     public void setSubtotal(double subtotal) { this.subtotal = subtotal; }
 
-public double calcularSubtotal() { return precioUnitario * cantidad; }
+    public double calcularSubtotal() {
+        this.subtotal = precioUnitario * cantidad;
+        return subtotal;
+    }
 }
