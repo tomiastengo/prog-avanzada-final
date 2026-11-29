@@ -46,6 +46,12 @@ public class ServicioPostVenta {
         return reclamo;
     }
 
+    public void abrirReclamo(String numero) throws ECommerceException {
+        Reclamo reclamo = buscarReclamo(numero);
+        reclamo.abrir();
+        reclamoDAO.actualizar(reclamo);
+    }
+
     public void enRevision(String numero) throws ECommerceException {
         Reclamo reclamo = buscarReclamo(numero);
         reclamo.enRevision();
