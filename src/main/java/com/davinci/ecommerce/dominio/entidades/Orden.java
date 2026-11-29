@@ -69,8 +69,23 @@ private transient List<Observador> observadores = new ArrayList<>();
     public void agregarObservador(Observador observador) { observadores.add(observador); }
 
     public void notificar() {
-        CambioEstado cambio = new CambioEstado(estado.name(), estado.name(),
-                java.time.LocalDateTime.now().toString(), "Notificación de estado");
+        CambioEstado cambio = historial.isEmpty()
+                ? new CambioEstado("-", estado.name(), java.time.LocalDateTime.now().toString(), "Orden creada")
+                : historial.get(historial.size() - 1);
         observadores.forEach(o -> o.actualizar(cambio));
+    }
+
+    public String generarReporte() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Orden ").append(numero).append(" | ").append(fecha).append('\n');
+        sb.append("Cliente: ").append(cliente == null ? "-" : cliente.getEmail()).append('\n');
+        for (ItemOrden item : items) {
+            sb.append(item.getProducto().getNombre()).append(" x").append(item.getCantidad())
+                    .append(" = $").append(String.format("%.2f", item.getSubtotal())).append('\n');
+        }
+        sb.append("Total: $").append(String.format("%.2f", total))
+                .append(" | Estado: ").append(estado).append('\n');
+        sb.append("Historial: ").append(historial.size()).append(" cambios");
+        return sb.toString();
     }
 }
