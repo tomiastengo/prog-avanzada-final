@@ -44,4 +44,24 @@ public Inventario() { this.movimientos = new ArrayList<>(); }
         movimientos.add(new MovimientoInventario(UUID.randomUUID().toString(), tipo, cantidad,
                 java.time.LocalDateTime.now().toString(), motivo, stockActual));
     }
+
+    public void ingresarStock(int cantidad, String motivo) {
+        if (cantidad <= 0) throw new IllegalArgumentException("La cantidad debe ser positiva");
+        registrar(TipoMovimiento.INGRESO, cantidad, motivo);
+    }
+
+    public void egresarStock(int cantidad, String motivo) {
+        if (cantidad <= 0) throw new IllegalArgumentException("La cantidad debe ser positiva");
+        if (cantidad > stockActual) throw new IllegalArgumentException("Stock insuficiente");
+        registrar(TipoMovimiento.EGRESO, cantidad, motivo);
+    }
+
+    public void ajustarStock(int nuevoStock, String motivo) {
+        if (nuevoStock < 0) throw new IllegalArgumentException("No se permite stock negativo");
+        registrar(TipoMovimiento.AJUSTE, nuevoStock, motivo);
+    }
+
+    public int consultarStock() { return stockActual; }
+
+    public List<MovimientoInventario> getHistorial() { return movimientos; }
 }
