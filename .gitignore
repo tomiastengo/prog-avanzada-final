@@ -87,3 +87,7 @@ desktop.ini
 
 # ---------- Persistencia generada en tiempo de ejecución ----------
 /data/
+/data-test/
+
+# ---------- Dependencias locales (Maven las descarga) ----------
+/lib/
