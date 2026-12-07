@@ -1,27 +1,31 @@
 package com.davinci.ecommerce.persistencia;
 
-/**
- * Implementación alternativa prevista en el diagrama. Requiere un driver JDBC
- * SQLite (dependencia externa), por lo que en esta entrega sin gestor de build
- * se utiliza {@link JsonDAOFactory} como persistencia activa.
- */
+import com.davinci.ecommerce.persistencia.sqlite.*;
+
+/** Fabrica concreta que persiste en SQLite mediante JDBC. */
 public final class SQLiteDAOFactory extends DAOFactory {
-    private static final String MENSAJE =
-            "SQLiteDAOFactory requiere el driver JDBC; usar DAOFactory.getInstance() (JSON)";
+    private static final UsuarioDAO USUARIOS = new SqliteUsuarioDAO();
+    private static final ProductoDAO PRODUCTOS = new SqliteProductoDAO();
+    private static final CategoriaDAO CATEGORIAS = new SqliteCategoriaDAO();
+    private static final InventarioDAO INVENTARIOS = new SqliteInventarioDAO();
+    private static final OrdenDAO ORDENES = new SqliteOrdenDAO();
+    private static final ReclamoDAO RECLAMOS = new SqliteReclamoDAO();
+    private static final EnvioDAO ENVIOS = new SqliteEnvioDAO();
+    private static final DevolucionDAO DEVOLUCIONES = new SqliteDevolucionDAO();
+    private static final CalificacionDAO CALIFICACIONES = new SqliteCalificacionDAO();
+    private static final CarritoDAO CARRITOS = new SqliteCarritoDAO();
+    private static final PagoDAO PAGOS = new SqlitePagoDAO();
 
-    private UnsupportedOperationException noDisponible() {
-        return new UnsupportedOperationException(MENSAJE);
-    }
 
-    @Override public UsuarioDAO crearUsuarioDAO() { throw noDisponible(); }
-    @Override public ProductoDAO crearProductoDAO() { throw noDisponible(); }
-    @Override public CategoriaDAO crearCategoriaDAO() { throw noDisponible(); }
-    @Override public InventarioDAO crearInventarioDAO() { throw noDisponible(); }
-    @Override public OrdenDAO crearOrdenDAO() { throw noDisponible(); }
-    @Override public ReclamoDAO crearReclamoDAO() { throw noDisponible(); }
-    @Override public EnvioDAO crearEnvioDAO() { throw noDisponible(); }
-    @Override public DevolucionDAO crearDevolucionDAO() { throw noDisponible(); }
-    @Override public CalificacionDAO crearCalificacionDAO() { throw noDisponible(); }
-    @Override public CarritoDAO crearCarritoDAO() { throw noDisponible(); }
-    @Override public PagoDAO crearPagoDAO() { throw noDisponible(); }
+    @Override public UsuarioDAO crearUsuarioDAO() { return USUARIOS; }
+    @Override public ProductoDAO crearProductoDAO() { return PRODUCTOS; }
+    @Override public CategoriaDAO crearCategoriaDAO() { return CATEGORIAS; }
+    @Override public InventarioDAO crearInventarioDAO() { return INVENTARIOS; }
+    @Override public OrdenDAO crearOrdenDAO() { return ORDENES; }
+    @Override public ReclamoDAO crearReclamoDAO() { return RECLAMOS; }
+    @Override public EnvioDAO crearEnvioDAO() { return ENVIOS; }
+    @Override public DevolucionDAO crearDevolucionDAO() { return DEVOLUCIONES; }
+    @Override public CalificacionDAO crearCalificacionDAO() { return CALIFICACIONES; }
+    @Override public CarritoDAO crearCarritoDAO() { return CARRITOS; }
+    @Override public PagoDAO crearPagoDAO() { return PAGOS; }
 }
