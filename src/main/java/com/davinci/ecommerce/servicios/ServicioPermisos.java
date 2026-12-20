@@ -1,6 +1,7 @@
 package com.davinci.ecommerce.servicios;
 
 import com.davinci.ecommerce.dominio.entidades.Usuario;
+import com.davinci.ecommerce.dominio.enums.EstadoUsuario;
 import com.davinci.ecommerce.excepciones.PermisoDenegadoException;
 
 /** Servicio de autorización por rol. */
@@ -19,7 +20,7 @@ public class ServicioPermisos {
 
     public boolean puede(Usuario usuario, String accion) {
         if (usuario == null || accion == null || accion.isBlank()) return false;
-        if (usuario.getEstado() == com.davinci.ecommerce.dominio.enums.EstadoUsuario.ACTIVO
+        if (usuario.getEstado() == EstadoUsuario.ACTIVO
                 && usuario.tienePermiso("*")) return true;
         return usuario.tienePermiso(accion);
     }
